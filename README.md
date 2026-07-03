@@ -1,74 +1,65 @@
 # Library Management System
 
-A full-stack library management application with a **FastAPI** backend and **Next.js** frontend.
+Full-stack library management application with a **Next.js** frontend and **FastAPI** backend.
 
-## Project structure
+## Project Structure
 
 ```
-library-management/
-├── backend/     # FastAPI REST API (JSON file storage)
-└── frontend/    # Next.js App Router UI
+library managnment/
+├── backend/          # FastAPI REST API (JSON storage)
+└── frontend/         # Next.js App Router UI
 ```
 
 ## Features
 
 - Books, members, categories, borrow/return workflows
-- Dashboard and analytics
-- Book cover image upload
-- Book PDF upload
-- Light / dark theme
-- Global search
+- Dashboard, analytics, and reports
+- Cover image & PDF upload for books
+- Global search, dark mode, responsive UI
+- REST API with Swagger docs at `/docs`
 
-## Prerequisites
+## Quick Start
 
-- Node.js 18+
-- Python 3.11+
-- npm
+### Backend (port 8001 recommended)
 
-## Backend setup
-
-```bash
+```powershell
 cd backend
 python -m venv venv
-# Windows
-venv\Scripts\activate
-# macOS/Linux
-source venv/bin/activate
-
+.\venv\Scripts\activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
 ```
 
 API docs: http://127.0.0.1:8001/docs
 
-## Frontend setup
+### Frontend (port 3000)
 
-```bash
+```powershell
 cd frontend
-cp .env.example .env.local
 npm install
+copy .env.example .env.local
 npm run dev
 ```
 
 App: http://localhost:3000
 
-Configure `API_URL` in `frontend/.env.local` to match your backend (default proxy target: `http://127.0.0.1:8001`).
+### Environment
 
-## API overview
+`frontend/.env.local`:
 
-| Endpoint | Description |
-|----------|-------------|
-| `GET /health` | Health check |
-| `GET /dashboard` | Library statistics |
-| `/books` | Books CRUD + cover/PDF upload |
-| `/members` | Members CRUD |
-| `/categories` | Categories CRUD |
-| `/borrow` | Borrow records + return |
+```
+API_URL=http://127.0.0.1:8001
+NEXT_PUBLIC_API_URL=/api
+```
 
-## Tech stack
+The frontend proxies `/api/*` to the backend.
 
-**Backend:** FastAPI, Pydantic, Uvicorn  
-**Frontend:** Next.js 16, TypeScript, Tailwind CSS, TanStack Table, Recharts, React Hook Form, Zod
+## Tech Stack
+
+| Layer | Stack |
+|-------|--------|
+| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS, TanStack Table, Recharts |
+| Backend | FastAPI, Pydantic v2, Uvicorn, JSON file storage |
 
 ## License
 
