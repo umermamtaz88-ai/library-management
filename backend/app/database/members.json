@@ -1,0 +1,14 @@
+[
+  {
+    "member_id": "829fa14c-bbe0-400a-b275-a9f82d6b4388",
+    "full_name": "Jane Doe",
+    "email": "jane@example.com",
+    "phone": "+0987654321",
+    "address": "123 Main St",
+    "membership_type": "premium",
+    "joined_date": "2026-07-01",
+    "active": true,
+    "created_at": "2026-07-01T10:30:47.584991+00:00",
+    "updated_at": "2026-07-01T10:30:47.693026+00:00"
+  }
+]

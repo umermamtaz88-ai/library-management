@@ -1,0 +1,41 @@
+# Dependencies
+frontend/node_modules/
+backend/venv/
+backend/.venv/
+
+# Build / cache
+frontend/.next/
+frontend/out/
+frontend/build/
+*.tsbuildinfo
+
+# Environment (never commit secrets)
+.env
+.env.local
+.env.*.local
+!.env.example
+!frontend/.env.example
+
+# Uploads (runtime user files)
+backend/app/uploads/*
+!backend/app/uploads/.gitkeep
+!backend/app/uploads/covers/.gitkeep
+!backend/app/uploads/pdfs/.gitkeep
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
