@@ -1,6 +1,7 @@
 import type { ApiResponse } from "@/types";
 import { ApiError } from "@/types";
 import { API_BASE } from "@/constants";
+import { getStoredToken } from "@/lib/auth-storage";
 
 export type QueryParams = Record<string, string | number | boolean | undefined | null>;
 
@@ -29,6 +30,14 @@ function buildUrl(
   return url.toString();
 }
 
+function authHeaders(extra?: HeadersInit): HeadersInit {
+  const token = getStoredToken();
+  return {
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    ...extra,
+  };
+}
+
 export async function apiRequest<T>(
   path: string,
   options: RequestOptions = {},
@@ -40,7 +49,7 @@ export async function apiRequest<T>(
     ...rest,
     headers: {
       "Content-Type": "application/json",
-      ...headers,
+      ...authHeaders(headers),
     },
     body: body !== undefined ? JSON.stringify(body) : undefined,
     cache: "no-store",
@@ -74,6 +83,7 @@ export async function apiUploadFile<T>(path: string, file: File): Promise<T> {
 
   const response = await fetch(url, {
     method: "POST",
+    headers: authHeaders(),
     body: formData,
     cache: "no-store",
   });

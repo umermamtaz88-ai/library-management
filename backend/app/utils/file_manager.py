@@ -9,6 +9,7 @@ FILE_MAP = {
     "members": DATABASE_DIR / "members.json",
     "borrow_records": DATABASE_DIR / "borrow_records.json",
     "categories": DATABASE_DIR / "categories.json",
+    "users": DATABASE_DIR / "users.json",
 }
 
 

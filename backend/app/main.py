@@ -4,7 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from app.api import books, borrow, categories, dashboard, health, members
+from app.api import auth, books, borrow, categories, dashboard, health, members
 from app.utils.file_manager import ensure_database_files
 from app.utils.upload_manager import UPLOADS_DIR, ensure_upload_dirs
 
@@ -55,6 +55,7 @@ async def validation_exception_handler(
 
 
 app.include_router(health.router)
+app.include_router(auth.router)
 app.include_router(books.router)
 app.include_router(categories.router)
 app.include_router(members.router)

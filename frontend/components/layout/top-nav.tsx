@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Plus, Search, Bell, Moon, Sun } from "lucide-react";
+import { Menu, Plus, Search, Bell, Moon, Sun, LogOut, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { Avatar } from "@/components/ui/avatar";
 import { useTheme } from "@/hooks/useTheme";
+import { useAuth } from "@/hooks/useAuth";
 import { GlobalSearch } from "@/components/features/global-search";
 
 const breadcrumbMap: Record<string, string> = {
@@ -32,6 +33,7 @@ export function TopNav({
   breadcrumbItems?: { label: string; href?: string }[];
 }) {
   const { theme, toggleTheme } = useTheme();
+  const { user, logout } = useAuth();
   const pathname = usePathname();
   const segments = pathname.split("/").filter(Boolean);
 
@@ -71,9 +73,19 @@ export function TopNav({
           >
             {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
           </Button>
-          <Link href="/profile">
-            <Avatar name="Library Admin" size="sm" />
-          </Link>
+
+          <div className="flex items-center gap-2 rounded-lg border border-border bg-card px-2 py-1">
+            <Link href="/profile" className="flex items-center gap-2">
+              <Avatar name={user?.full_name ?? "User"} size="sm" />
+              <div className="hidden min-w-0 sm:block">
+                <p className="truncate text-sm font-medium">{user?.full_name}</p>
+                <p className="truncate text-xs capitalize text-muted-foreground">{user?.role}</p>
+              </div>
+            </Link>
+            <Button variant="ghost" size="icon" onClick={logout} aria-label="Log out">
+              <LogOut className="size-4" />
+            </Button>
+          </div>
         </div>
       </div>
     </header>
@@ -88,7 +100,7 @@ export function MobileNav() {
     { href: "/books", label: "Books", icon: "BookOpen" },
     { href: "/borrow", label: "Borrow", icon: "Plus", fab: true },
     { href: "/members", label: "Members", icon: "Users" },
-    { href: "/settings", label: "More", icon: "Menu" },
+    { href: "/profile", label: "Profile", icon: "User" },
   ];
 
   return (
@@ -121,7 +133,7 @@ export function MobileNav() {
                 active ? "text-foreground font-medium" : "text-muted-foreground"
               }`}
             >
-              <Search className="size-5 opacity-0" />
+              <User className="size-5 opacity-0" />
               <span>{item.label}</span>
             </Link>
           );
